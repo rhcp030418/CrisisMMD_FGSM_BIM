@@ -4,17 +4,17 @@
 
 비교에 사용한 공개 데이터셋은 CrisisMMD다. 사진 속 시설물 피해에 ‘피해 거의 없음’, ‘경미’, ‘심각’이라는 순서가 있어, 판정이 바뀐 빈도와 하락 폭을 함께 측정할 수 있다. 시험 사진 중 사람이 ‘심각’으로 분류하고 모델도 원본에서 같은 등급을 맞힌 사진 259장을 대상으로 하였다.
 
-**[팀 검토용 보고서 · PDF (11쪽)](docs/final-report.pdf) · [함께 수정할 Word 파일](docs/final-report.docx) · [실행 결과가 담긴 노트북 (.ipynb)](notebooks/colab-validation.ipynb) · [Google Colab에서 열기](https://colab.research.google.com/github/rhcp030418/CrisisMMD_FGSM_BIM/blob/main/notebooks/colab-validation.ipynb)**
+[보고서 PDF](docs/보고서.pdf) · [보고서 Word](docs/보고서.docx) · [발표자료 PowerPoint](docs/발표자료.pptx) · [Colab 검산 노트북](notebooks/colab-validation.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/rhcp030418/CrisisMMD_FGSM_BIM/blob/main/notebooks/colab-validation.ipynb)
 
-같은 259장에서 ‘심각’ 판정이 낮아진 사진은 FGSM 235장, BIM 259장이었다. 두 단계 낮아진 사진은 각각 101장과 106장이었다. 보고서 3쪽은 전체 하락 건수의 차이(24장)와 두 단계 하락 건수의 차이(5장)가 생긴 경위를 사진별로 대조하고, 4쪽은 추가 하락에 수반된 처리 시간을 비교한다. 5~6쪽은 두 기법의 판정이 갈린 박물관 침수 사례다.
+변화 한도 4/255에서 ‘심각’ 판정이 낮아진 사진은 FGSM 235장, BIM 259장이었다. 이 중 두 단계 하락한 사진은 각각 101장과 106장이었다. 같은 사진에서 하락 빈도와 폭이 어떻게 달라졌는지는 보고서 3절에, 처리 시간과 실행 환경별 비교는 4~5절에 정리하였다.
 
-추가 실험에서는 FGSM 변경본으로 학습한 모델의 방어 효과를 평가하였다. 동일한 심각 피해 사진에서 FGSM과 BIM에 대한 성능을 비교한 뒤(7~8쪽), 원본에서 심각 피해를 더 많이 찾으면서 검토 대상과 오경보가 얼마나 늘었는지 분석하였다(9쪽). 연구 결론은 10쪽에, Colab에서 원본 판정 1,587건과 박물관 사례를 재검증한 실행 기록은 11쪽 부록에 수록하였다. [세 모델의 실행 화면](figures/colab-models.jpg) · [박물관 사진의 실행 화면](figures/colab-museum.jpg)
+6~7절에서는 두 기법의 판정이 갈린 박물관 침수 사진을 분석한다. 8~11절에서는 학습 방식에 따라 실제 심각 사진을 찾아낸 비율과 원본에서 발생한 오경보가 어떻게 달라졌는지 비교한다. Colab에서 원본 사진 529장의 세 모델 판정과 박물관 사례의 점수를 다시 확인하였다. [모델별 검산 결과](figures/colab-models.jpg) · [박물관 사례 검산 결과](figures/colab-museum.jpg)
 
 | 찾는 자료 | 바로가기 |
 |---|---|
 | 직접 구현한 결과물과 측정값 | 두 기법의 구현 파일은 `experiment.py`다. [기법별 하락 건수](results/conditions.csv) · [같은 사진에서 달라진 판정](comparison/paired_predictions.csv) · [처리 시간 재측정](comparison/timing_comparison.csv) |
-| 가중치와 원 실험 자료 | [v1.0.1 실험 ZIP](https://github.com/rhcp030418/CrisisMMD_FGSM_BIM/releases/download/v1.0.1/CrisisMMD-full-submission.zip)에는 모델 가중치와 당시의 10쪽 보고서가 들어 있다. 위 PDF와 Word가 팀 검토용으로 갱신한 11쪽 문서다. |
-| 제안서와 보고서의 발전 과정 | [최초 제안서](docs/archive/01-proposal.docx) · [공격 비교](docs/archive/02-attack-comparison.docx) · [방어 학습 추가](docs/archive/03-defense-training.docx) · [사진·그래프 추가](docs/archive/04-visual-analysis.docx) · [오경보 분석](docs/archive/05-review-workload.docx) · [침수 사례 반영](docs/archive/06-flood-case.docx) |
+| 모델 가중치 및 실험 자료 | [실험 자료 ZIP](https://github.com/rhcp030418/CrisisMMD_FGSM_BIM/releases/download/v1.1.0/CrisisMMD-experiment.zip) · 일반 학습·노이즈 학습·FGSM 학습 모델의 가중치 3개와 실험 기록 |
+| BIM 반복 횟수 및 실행 환경 비교 | [BIM 검증 자료](BIM_verification/) · [Colab 노트북](BIM_verification/bim_settings_colab.ipynb) · [T4 측정값](BIM_verification/results_bim_settings_t4/conditions.csv) · [CPU 측정값](BIM_verification/results_bim_settings_cpu/conditions.csv) · [T4 재실행 결과](BIM_verification/results_t4_rerun/summary.json) |
 | 코드와 재현 절차 | [데이터 준비](prepare.py) · [일반 모델 학습 및 평가](experiment.py) · [두 방어 모델 학습](train_defense.py) · [원 실험 안내](실행안내.md) · [방어 학습 안내](방어학습_실행안내.md) |
 | 사진별 정답과 예측 | [일반 학습](results/predictions.csv) · [노이즈 학습](defense/noise/predictions.csv) · [FGSM 학습](defense/fgsm/predictions.csv) · [세 모델의 동일 사진 비교](comparison/paired_predictions.csv) |
 | 조건별 지표와 비용 | [세 모델의 39개 평가 조합](comparison/metrics.csv) · [같은 PC의 처리 시간 재측정](comparison/timing_comparison.csv) · [원본 심각 표시 목록의 구성](comparison/clean_alerts.csv) |
@@ -80,7 +80,7 @@ CrisisMMD의 이미지 단독 피해 심각도 분류를 사용했다. 등급은
 ## 4. 결과 검산과 재실행
 
 1. **저장된 예측만 다시 집계할 때**는 저장소 루트에서 `python compare_defenses.py`를 실행한다. Python 표준 라이브러리로 세 모델의 동일 이미지 ID와 개별 판정을 대조한다. [집계 코드](compare_defenses.py) · [결과 CSV](comparison/metrics.csv)
-2. **원 실험을 검산하거나 같은 가중치로 GPU 평가를 재현할 때**는 [가중치와 실험 기록 ZIP](https://github.com/rhcp030418/CrisisMMD_FGSM_BIM/releases/download/v1.0.1/CrisisMMD-full-submission.zip)을 압축 해제한다. 일반 모델과 두 방어 모델의 가중치, 원본 예측과 보고서가 함께 들어 있다. `python verify.py`로 일반 모델의 결과를 검산할 수 있다. [검산 코드](verify.py)
+2. **원 실험을 검산하거나 같은 가중치로 GPU 평가를 재현할 때**는 [가중치와 실험 기록 ZIP](https://github.com/rhcp030418/CrisisMMD_FGSM_BIM/releases/download/v1.1.0/CrisisMMD-experiment.zip)을 압축 해제한다. 일반 모델과 두 방어 모델의 가중치 및 평가 기록이 들어 있다. `python verify.py`로 일반 모델의 결과를 검산할 수 있다. [검산 코드](verify.py)
 3. **데이터를 준비하고 평가할 때**는 [실행 안내](실행안내.md)의 환경에서 `python prepare.py`를 실행한 뒤 `python experiment.py --reuse-model`을 실행한다. 방어 모델 평가와 처음부터 학습하는 명령은 [방어 학습 실행 안내](방어학습_실행안내.md)에 있다. 재평가 결과는 실행 폴더의 기존 결과 파일에 기록되므로 비교용 원본은 별도 사본으로 보관한다.
 
 실측 환경은 Windows, Python 3.14.10, PyTorch 2.11.0+cu128, torchvision 0.26.0+cu128, RTX 5070 Ti였다. 시드는 20261123이다. 같은 체크포인트로 얻은 재현성, 서로 다른 재난·모델·학습 시드에서의 일반화는 별개다. [일반 모델 환경·혼동행렬](results/summary.json) · [재실험 환경](reproduction/summary.json) · [데이터 준비 패키지 버전](requirements-data.txt)
